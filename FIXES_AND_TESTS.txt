@@ -1,0 +1,36 @@
+MONTHLY BILL GENERATOR — PATCHED BUILD
+
+Applied in this build:
+- Safe localStorage settings parse and save error handling.
+- IndexedDB blocked/abort/error handling.
+- White canvas background before JPEG conversion.
+- 20 MB cumulative staged-upload limit.
+- OCR output token cap and SAFETY/MAX_TOKENS handling.
+- Unique bill IDs and safer invoice-number scan.
+- Guaranteed busy-overlay cleanup after AI processing.
+- Stronger bill validation and escaped invoice/status/date output.
+- Removed user-controlled bill ID from inline JavaScript; delegated click handling.
+- Strict backup version/schema/type/size/count/data-URL checks; duplicate IDs are skipped, never overwritten.
+- WhatsApp fallback opens synchronously and normalizes 00 / 0 / +92 phone formats.
+- Creation timestamps stored for reliable recent ordering.
+- Fixed HTML table markup and theme-color updates.
+- Real PNG maskable icon (512x512) and Apple touch icon (180x180).
+- Updated manifest and service worker cache version / offline navigation fallback.
+
+IMPORTANT LIMITATIONS:
+- This is a static front-end app. A Gemini key kept in browser localStorage cannot be fully protected from device/browser access or a future script compromise. Restrict the key to the Generative Language API and set a small quota. Never share your key or bill backup.
+- PDF generation still uses the pinned html2pdf.js CDN script. The service worker caches it opportunistically after a successful online fetch; first-use PDF export needs internet.
+- A strict CSP is not enabled because this legacy app still uses inline event handlers. A strict CSP requires a larger refactor to addEventListener throughout.
+- IndexedDB data is tied to the exact origin (domain + protocol). Export a backup before changing hosting domain.
+
+TEST CHECKLIST (must be run on the real Android phone after HTTPS hosting):
+1. Add a manual bill, save, edit, delete.
+2. Add a gallery photo and camera photo; verify white/legible preview.
+3. Test AI OCR with a restricted Gemini API key.
+4. Export a backup, restore it on a clean test origin, and verify duplicate IDs are skipped.
+5. Confirm malformed/oversized backup is rejected.
+6. Generate PDF, print, and test WhatsApp sharing with 03xx, +92, 92 and 0092 formats.
+7. Install from Chrome and launch offline after first successful online load.
+8. Confirm all bill photos and records remain after reload.
+
+This build has been statically patched and syntax-checked; real camera, Gemini network calls, Android installation, offline behavior and WhatsApp handoff require device testing.
